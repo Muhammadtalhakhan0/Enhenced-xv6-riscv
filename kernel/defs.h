@@ -57,6 +57,15 @@ void            itrunc(struct inode*);
 void            ireclaim(int);
 
 // kalloc.c
+void            kmts_init(void);
+void            kmts_page_alloc(void *);
+int             kmts_page_free(void *);
+uint            kmts_page_tag(void *);
+int             kmts_page_validate(void *, uint);
+int             kmts_alloc_handle(void);
+int             kmts_free_handle(int);
+int             kmts_check_handle(int);
+
 void*           kalloc(void);
 void            kfree(void *);
 void            kinit(void);
