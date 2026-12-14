@@ -103,6 +103,9 @@ extern uint64 sys_link(void);
 extern uint64 sys_mkdir(void);
 extern uint64 sys_close(void);
 extern uint64 sys_sync(void);
+extern uint64 sys_kmts_alloc(void);
+extern uint64 sys_kmts_free(void);
+extern uint64 sys_kmts_check(void);
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
@@ -130,6 +133,9 @@ static uint64 (*syscalls[])(void) = {
   [SYS_mkdir]   = sys_mkdir,
   [SYS_close]   = sys_close,
   [SYS_sync]    = sys_sync,
+  [SYS_kmts_alloc] = sys_kmts_alloc,
+  [SYS_kmts_free]  = sys_kmts_free,
+  [SYS_kmts_check] = sys_kmts_check,
   // clang-format on
 };
 
