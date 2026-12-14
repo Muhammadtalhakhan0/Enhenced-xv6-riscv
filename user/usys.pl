@@ -43,3 +43,6 @@ entry("sbrk");
 entry("pause");
 entry("uptime");
 entry("sync");
+entry("kmts_alloc");
+entry("kmts_free");
+entry("kmts_check");
