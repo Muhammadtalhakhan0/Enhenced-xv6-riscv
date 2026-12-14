@@ -25,6 +25,9 @@ char *sys_sbrk(int, int);
 int pause(int);
 int uptime(void);
 int sync(void);
+int kmts_alloc(void);
+int kmts_free(int handle);
+int kmts_check(int handle);
 
 // ulib.c
 int stat(const char *, struct stat *);
