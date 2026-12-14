@@ -110,3 +110,28 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
+// KMTS: allocate a page and return an opaque generation-checked handle.
+uint64
+sys_kmts_alloc(void)
+{
+  return kmts_alloc_handle();
+}
+
+// KMTS: release a live handle; stale handles are rejected.
+uint64
+sys_kmts_free(void)
+{
+  int handle;
+  argint(0, &handle);
+  return kmts_free_handle(handle);
+}
+
+// KMTS: return 1 for a live handle, otherwise 0.
+uint64
+sys_kmts_check(void)
+{
+  int handle;
+  argint(0, &handle);
+  return kmts_check_handle(handle);
+}
